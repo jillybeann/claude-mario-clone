@@ -50,6 +50,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets/Scripts/Editor/SceneSetup.cs" />
+    <Compile Include="Assets/Scripts/Editor/FixSpritePPU.cs" />
+    <Compile Include="Assets/Scripts/Editor/SetupLevelSprites.cs" />
+    <Compile Include="Assets/Scripts/Editor/AssignWhiteSprite.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
