@@ -7,8 +7,9 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpForce = 16f;
-    [SerializeField] private float groundCheckDistance = 0.05f;
+    [SerializeField] private float groundCheckDistance = 0.1f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask wallLayer;
 
     [Header("Physics")]
     [SerializeField] private float fallGravityMultiplier = 2.5f;
@@ -44,8 +45,9 @@ public class PlayerController : MonoBehaviour
     private void CheckGrounded()
     {
         Vector2 origin = new Vector2(col.bounds.center.x, col.bounds.min.y);
+        LayerMask solidLayers = groundLayer | wallLayer;
         isGrounded = Physics2D.BoxCast(origin, new Vector2(col.bounds.size.x * 0.9f, 0.1f),
-            0f, Vector2.down, groundCheckDistance, groundLayer);
+            0f, Vector2.down, groundCheckDistance, solidLayers);
     }
 
     private void HandleMovement()

@@ -11,9 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int coins = 0;
 
     [Header("Respawn")]
-    [SerializeField] private Transform playerSpawnPoint;
-    [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private float respawnDelay = 2f;
+    [SerializeField] private float respawnDelay = 1.5f;
 
     public int Lives => lives;
     public int Score => score;
@@ -27,6 +25,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public void AddScore(int amount)
@@ -40,7 +39,6 @@ public class GameManager : MonoBehaviour
         coins++;
         UIManager.Instance?.UpdateCoins(coins);
 
-        // Every 100 coins grants an extra life
         if (coins >= 100)
         {
             coins -= 100;
@@ -57,23 +55,24 @@ public class GameManager : MonoBehaviour
         if (lives <= 0)
             Invoke(nameof(GameOver), respawnDelay);
         else
-            Invoke(nameof(RespawnPlayer), respawnDelay);
+            Invoke(nameof(RestartLevel), respawnDelay);
     }
 
-    private void RespawnPlayer()
+    private void RestartLevel()
     {
-        if (playerPrefab != null && playerSpawnPoint != null)
-            Instantiate(playerPrefab, playerSpawnPoint.position, Quaternion.identity);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void GameOver()
     {
+        lives = 3;
+        score = 0;
+        coins = 0;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void LevelComplete()
     {
-        // Load next scene (wraps back to first if at end)
         int next = SceneManager.GetActiveScene().buildIndex + 1;
         if (next >= SceneManager.sceneCountInBuildSettings)
             next = 0;

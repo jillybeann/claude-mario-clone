@@ -53,6 +53,7 @@
     <Compile Include="Assets/Scripts/Editor/FixSpritePPU.cs" />
     <Compile Include="Assets/Scripts/Editor/SetupLevelSprites.cs" />
     <Compile Include="Assets/Scripts/Editor/AssignWhiteSprite.cs" />
+    <Compile Include="Assets/Scripts/Editor/GenerateGameArt.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
