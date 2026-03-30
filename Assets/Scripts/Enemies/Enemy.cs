@@ -51,13 +51,16 @@ public class Enemy : MonoBehaviour
         isDead = true;
 
         playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, stompBounce);
-        GameManager.Instance.AddScore(100);
+        GameManager.Instance.AddScore(200);
 
         GetComponent<Collider2D>().enabled = false;
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = 0f;
 
-        Destroy(gameObject, 0.2f);
+        // Squish visual
+        transform.localScale = new Vector3(transform.localScale.x * 1.4f, 0.25f, 1f);
+
+        Destroy(gameObject, 0.25f);
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -67,8 +70,8 @@ public class Enemy : MonoBehaviour
         PlayerController player = other.gameObject.GetComponent<PlayerController>();
         if (player == null) return;
 
-        // Check if player is falling onto the enemy (stomp)
-        bool isStomp = other.relativeVelocity.y > 1f;
+        // Stomp = contact normal pointing upward (player landed on top)
+        bool isStomp = other.contacts.Length > 0 && other.contacts[0].normal.y > 0.6f;
         if (isStomp)
             GetStomped(other.gameObject.GetComponent<Rigidbody2D>());
         else
