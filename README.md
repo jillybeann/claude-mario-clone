@@ -16,7 +16,7 @@ A Mario-style platformer game built with Claude Code and the Unity Editor.
 
 ### Prerequisites
 
-- [Unity 2021.3 LTS](https://unity.com/download) or newer
+- [Unity 6 (6000.4.0f1)](https://unity.com/download) — confirmed working version
 - [Claude Code](https://claude.ai/code) (VS Code extension or CLI)
 - [uv](https://github.com/astral-sh/uv) Python package manager
 
@@ -86,6 +86,10 @@ echo 'export PATH="$PATH:/Users/$USER/Library/Application Support/Claude/claude-
 > Note: Replace `2.1.87` with your installed version if different.
 
 ---
+
+## Package Notes
+
+- **TextMeshPro** — in Unity 6, TMP is bundled inside `com.unity.ugui` (v2.0.0). Do not install `com.unity.textmeshpro` separately; it is incompatible with Unity 6000.x. If you see `TMPro` namespace errors, install `com.unity.ugui` via the Package Manager.
 
 ## Development
 

@@ -4,7 +4,7 @@ A Mario-style 2D platformer built in Unity with Claude Code.
 
 ## Build & Run
 
-- Open project in Unity 2021.3 LTS or newer (2D URP template)
+- Open project in **Unity 6 (6000.4.0f1)** — this is the confirmed working version
 - Press **Play** in the Unity Editor to run
 - No build step required for development
 
@@ -13,6 +13,11 @@ A Mario-style 2D platformer built in Unity with Claude Code.
 Start before every Claude Code session:
 1. **Window → MCP for Unity → Start Server** (runs on `localhost:8080`)
 2. Claude Code connects automatically via `.mcp.json`
+3. Verify with `telemetry_ping` — confirmed working as of 2026-03-30
+
+## Packages
+
+- **TextMeshPro** is bundled in `com.unity.ugui` (v2.0.0) in Unity 6 — do **not** try to install `com.unity.textmeshpro` separately, it is not compatible with Unity 6000.x
 
 ## Project Structure
 
