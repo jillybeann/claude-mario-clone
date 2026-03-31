@@ -70,8 +70,10 @@ public class Enemy : MonoBehaviour
         PlayerController player = other.gameObject.GetComponent<PlayerController>();
         if (player == null) return;
 
-        // Stomp = contact normal pointing upward (player landed on top)
-        bool isStomp = other.contacts.Length > 0 && other.contacts[0].normal.y > 0.6f;
+        // Stomp = player is above enemy center and moving downward
+        var playerRb2 = other.gameObject.GetComponent<Rigidbody2D>();
+        bool isStomp = other.gameObject.transform.position.y > transform.position.y + 0.1f
+                       && playerRb2 != null && playerRb2.linearVelocity.y <= 0.5f;
         if (isStomp)
             GetStomped(other.gameObject.GetComponent<Rigidbody2D>());
         else
